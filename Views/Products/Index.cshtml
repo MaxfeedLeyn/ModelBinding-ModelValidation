@@ -9,6 +9,13 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+<p>
+    Edit all prices for category:
+    @foreach (var category in Enum.GetValues<Product.Category>())
+    {
+        <a asp-action="EditPrices" asp-route-type="@category" class="mr-2">@category</a>
+    }
+</p>
 <table class="table">
     <thead>
         <tr>
@@ -50,7 +57,7 @@
             </td>
             <td>
                 @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
-                @Html.ActionLink("Details", "Details", new { id = item.Id }) |
+                @Html.ActionLink("Details", "View", new { id = item.Id }) |
                 @Html.ActionLink("Delete", "Delete", new { id = item.Id })
             </td>
         </tr>

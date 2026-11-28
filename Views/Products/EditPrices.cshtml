@@ -1,0 +1,47 @@
+@model ProductsValidation.Models.PriceEditViewModel
+
+@{
+    ViewData["Title"] = "Edit prices";
+}
+
+<h1>Edit prices: @Model.Type</h1>
+<hr />
+
+<form asp-action="EditPrices" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Type" />
+    @if (Model.Items.Count == 0)
+    {
+        <p>There are no products in this category.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr><th>Id</th><th>Name</th><th>Price</th></tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Items.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            <input asp-for="Items[i].Id" class="form-control" readonly />
+                        </td>
+                        <td>
+                            <input asp-for="Items[i].Name" class="form-control" readonly />
+                        </td>
+                        <td>
+                            <input asp-for="Items[i].Price" class="form-control" />
+                            <span asp-validation-for="Items[i].Price" class="text-danger"></span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <input type="submit" value="Save" class="btn btn-primary" />
+    }
+</form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
